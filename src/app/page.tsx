@@ -8,6 +8,14 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog"
 import { Avatar } from "@/components/ui/avatar";
 import { Roboto } from "next/font/google";
 
@@ -153,7 +161,38 @@ export default function Home() {
           <span className="text-lg sm:text-xl text-gray-400">
             Please select a size
           </span>
-          <a className="text-md text-gray-400 underline cursor-pointer">Size chart</a>
+              <Dialog>
+      <DialogTrigger asChild>
+        <a className="text-md text-gray-400 underline cursor-pointer">
+          Size chart
+        </a>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Size Chart</DialogTitle>
+          <DialogDescription>Select the best fit for your body</DialogDescription>
+        </DialogHeader>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left border">
+            <thead className="bg-gray-100 text-xs">
+              <tr>
+                <th className="p-2 border">Size</th>
+                <th className="p-2 border">Chest</th>
+                <th className="p-2 border">Waist</th>
+                <th className="p-2 border">Length</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td className="p-2 border">XS</td><td className="p-2 border">30-32</td><td className="p-2 border">24-26</td><td className="p-2 border">25</td></tr>
+              <tr><td className="p-2 border">S</td><td className="p-2 border">34-36</td><td className="p-2 border">28-30</td><td className="p-2 border">26</td></tr>
+              <tr><td className="p-2 border">M</td><td className="p-2 border">38-40</td><td className="p-2 border">32-34</td><td className="p-2 border">27</td></tr>
+              <tr><td className="p-2 border">L</td><td className="p-2 border">42-44</td><td className="p-2 border">36-38</td><td className="p-2 border">28</td></tr>
+              <tr><td className="p-2 border">XL</td><td className="p-2 border">46-48</td><td className="p-2 border">40-42</td><td className="p-2 border">29</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </DialogContent>
+    </Dialog>
         </div>
         <div className="mt-6 sm:mt-10">
           <ToggleGroup
