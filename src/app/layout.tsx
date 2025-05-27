@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 
 import NavBar from "./components/nav-bar";
+import { Footer } from "@/components/ui/footer";
+import ScrollToTop from "./components/scroll-to-top";
 import { Analytics } from "@vercel/analytics/react"
 import { Toaster } from "@/components/ui/sonner"
 // import AuthProvider from "./auth/Provider";
@@ -10,21 +12,21 @@ import { Toaster } from "@/components/ui/sonner"
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AUI",
-  description: "AUI (Among Us India) is India's most active Discord server, bringing together a vibrant and engaging gaming community. We host regular events, tournaments, and game nights, fostering a fun and competitive environment. Whether you're looking for casual or competitive gameplay, AUI is the perfect place to connect with fellow gamers and be part of an ever-growing community.",
-  authors: [{ name: "Team AUI", url: "https://amongusindia.com/aboutus" }],
-  keywords: ["amongusindia", 'AUI', 'AUI discord', 'among us india', 'among us indians', 'among us india discord', 'among us india server', 'among us india discord server', 'among us india discord community', 'among us india discord community server', 'among us india discord community server invite', 'among us india discord community server link', 'among us india discord community server link invite', 'among us india discord community server invite link'],
+  title: "Eclypse",
+  description: "Eclypse is a premium fashion brand offering a curated selection of timeless and elegant clothing. Our mission is to provide high-quality garments that embody sophistication and style.",
+  authors: [{ name: "Team Eclypse", url: "https://eclypse.store/aboutus" }],
+  keywords: ["eclypse", 'fashion', 'premium clothing', 'elegant attire', 'sustainable fashion'],
   creator: "Kishore",
   openGraph: {
-    title: "AUI",
-    description: "AUI (Among Us India) is India's most active Discord server, bringing together a vibrant and engaging gaming community. We host regular events, tournaments, and game nights, fostering a fun and competitive environment. Whether you're looking for casual or competitive gameplay, AUI is the perfect place to connect with fellow gamers and be part of an ever-growing community.",
-    url: "https://amongusindia.com",
+    title: "Eclypse",
+    description: "Eclypse is a premium fashion brand offering a curated selection of timeless and elegant clothing. Our mission is to provide high-quality garments that embody sophistication and style.",
+    url: "https://eclypse.store",
     images: [
       {
-        url: "/aui.jpg",
+        url: "/eclypse-logo.png",
         width: 256,
         height: 256,
-        alt: "AUI Logo",
+        alt: "Eclypse Logo",
       },
     ],
   },
@@ -42,6 +44,8 @@ export default function RootLayout({
             {children}
           <Toaster />
           <Analytics />
+          <ScrollToTop />
+          <Footer />
       </body>
     </html>
   );
