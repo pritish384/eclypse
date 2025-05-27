@@ -132,7 +132,7 @@ const NavBar = ({
           </div>
           <div className="flex gap-2">
             <Button asChild size="sm">
-              <a href="#">Buy Now</a>
+              <a href="#pricing">Buy Now</a>
             </Button>
           </div>
         </nav>

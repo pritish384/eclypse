@@ -30,10 +30,10 @@ const defaultSections = [
   {
     title: "Product",
     links: [
-      { name: "Overview", href: "#" },
-      { name: "Pricing", href: "#" },
-      { name: "Reviews", href: "#" },
-      { name: "FAQ", href: "#" },
+      { name: "Overview", href: "#overview" },
+      { name: "Pricing", href: "#pricing" },
+      { name: "Reviews", href: "#reviews" },
+      { name: "FAQ", href: "#faq" },
     ],
   },
   {
@@ -50,7 +50,7 @@ const defaultSections = [
     links: [
       { name: "Help", href: "#" },
       { name: "Sales", href: "#" },
-      { name: "Advertise", href: "#" },
+      { name: "Refund", href: "#" },
       { name: "Privacy", href: "#" },
     ],
   },
