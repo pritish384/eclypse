@@ -1,7 +1,11 @@
+"use client";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Button } from "@/components/ui/button";
+import { useCart } from "@/hooks/cardContext";
+import { useState } from "react";
+import { toast } from "sonner"
 import {
   Accordion,
   AccordionItem,
@@ -18,15 +22,40 @@ import {
 } from "@/components/ui/dialog"
 import { Avatar } from "@/components/ui/avatar";
 import { Roboto } from "next/font/google";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
 
 const roboto = Roboto({
   subsets: ["latin"],
   weight: ["400", "500", "700"], // Choose what you need
 });
 
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
+const sizeOptions = ["XS", "S", "M", "L", "XL"];
 
 export default function Home() {
+  const { addToCart ,cart } = useCart();
+  const [size, setSize] = useState(sizeOptions[0]);
+  const productId = "silhouette-no-1-vermilion"; 
+
+
+function handleAddToCart() {
+  addToCart({ id: productId, variant: size, quantity: 1 });
+
+  toast.success("Success!", {
+    description: `You added 1 ${size} size to your cart. You can continue shopping or go to your cart to checkout.`,
+    duration: 5000,
+    action: {
+      label: "View Cart",
+      onClick: () => {
+        window.location.href = "/cart";
+      },
+    },
+   
+  });
+}
+
+
+
+
   return (
     <div className="w-full px-4 sm:px-10 py-4 mt-10 flex flex-col items-start min-h-screen gap-5 font-[family-name:var(--font-geist-sans)]">
       <div className="flex flex-row w-full place-content-between items-end">
@@ -199,8 +228,9 @@ export default function Home() {
             type="single"
             defaultValue="xs"
             className="flex gap-2 sm:gap-3 flex-wrap"
+            onValueChange={(value) => setSize(value.toUpperCase())}
           >
-            {["XS", "S", "M", "L", "XL"].map((size) => (
+            {sizeOptions.map((size) => (
           <ToggleGroupItem
             key={size}
             value={size.toLowerCase()}
@@ -214,12 +244,20 @@ export default function Home() {
         <hr className="my-6 sm:my-10 border-t border-gray-200" />
         <div className="mt-4 sm:mt-6">
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <Button className="w-full sm:w-62 h-14 sm:h-20 text-black bg-white text-lg sm:text-xl hover:bg-gray-300 transition-colors">
-          Add to Cart
+            <Button className="w-full sm:flex-1 h-14 sm:h-20 bg-red-400 text-lg sm:text-xl text-white hover:bg-red-500 transition-colors"
+            onClick={handleAddToCart}>
+            Add to Cart
             </Button>
-            <Button className="w-full sm:flex-1 h-14 sm:h-20 bg-red-400 text-lg sm:text-xl text-white hover:bg-red-500 transition-colors">
-          Buy Now
-            </Button>
+          <Button
+            className="w-full sm:w-62 h-14 sm:h-20 text-black bg-white text-lg sm:text-xl font-semibold border border-gray-300 hover:bg-gray-100 hover:border-black transition-colors flex items-center justify-center gap-2 shadow-sm"
+            onClick={() => window.location.href = "/cart"}
+            aria-label="View Cart"
+          >
+            View Cart
+            <span className="ml-2 px-3 py-1 rounded-full bg-red-400 text-white text-base font-bold">
+              {cart.reduce((sum, item) => sum + item.quantity, 0)}
+            </span>
+          </Button>
           </div>
         </div>
           </div>

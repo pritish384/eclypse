@@ -1,7 +1,6 @@
-"use client"
 import { Book, Menu, Sunset, Trees, Zap } from "lucide-react";
-import { useRouter } from "next/navigation"
 import Image from "next/image";
+import Link from "next/link";
 import {
   Accordion,
   AccordionContent,
@@ -111,11 +110,11 @@ const NavBar = ({
     },
   ],
 }: NavBarProps) => {
-  const router = useRouter();
+  // const router = useRouter();
 
-  const handleRedirect = (url: string) => {
-    router.push(url);
-  };
+  // const handleRedirect = (url: string) => {
+  //   router.push(url);
+  // };
 
   return (
     <section className="p-4">
@@ -139,9 +138,11 @@ const NavBar = ({
             </div>
           </div>
           <div className="flex gap-2">
-            <Button onClick={() => handleRedirect("/#pricing")} size="sm">
-              Buy Now
-            </Button>
+  <Button size="sm">
+  <Link href="/#pricing" passHref>
+    Buy Now
+  </Link>
+  </Button>
           </div>
         </nav>
 
@@ -179,9 +180,11 @@ const NavBar = ({
                   </Accordion>
 
                   <div className="flex flex-col gap-3">
-                    <Button onClick={() => handleRedirect("/#pricing")} size="sm">
-                      Buy Now
-                    </Button>
+                    <Link href="/#pricing" passHref>
+  <Button size="sm">
+    Buy Now
+  </Button>
+</Link>
                   </div>
                 </div>
               </SheetContent>

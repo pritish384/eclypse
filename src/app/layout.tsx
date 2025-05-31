@@ -8,6 +8,7 @@ import ScrollToTop from "./components/scroll-to-top";
 import { Analytics } from "@vercel/analytics/react"
 import { Toaster } from "@/components/ui/sonner"
 // import AuthProvider from "./auth/Provider";
+import { CartProvider } from "@/hooks/cardContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description: "Eclypse is a premium fashion brand offering a curated selection of timeless and elegant clothing. Our mission is to provide high-quality garments that embody sophistication and style.",
   authors: [{ name: "Team Eclypse", url: "https://eclypse.store/aboutus" }],
   keywords: ["eclypse", 'fashion', 'premium clothing', 'elegant attire', 'sustainable fashion'],
-  creator: "Kishore",
+  creator: "Pritish",
   openGraph: {
     title: "Eclypse",
     description: "Eclypse is a premium fashion brand offering a curated selection of timeless and elegant clothing. Our mission is to provide high-quality garments that embody sophistication and style.",
@@ -40,12 +41,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
+          <CartProvider>
+          
           <NavBar />
             {children}
           <Toaster />
           <Analytics />
           <ScrollToTop />
           <Footer />
+          </CartProvider>
       </body>
     </html>
   );
