@@ -264,8 +264,8 @@ export default function CartPage() {
           {/* Cart Items */}
           <div className="md:col-span-2 space-y-6">
             {cartItems.map((item) => (
-              <Card key={item.id} className="shadow-md">
-                <CardContent className="flex p-4 gap-5 items-center">
+              <Card key={`${item.id}-${item.variant}`} className="shadow-md">
+                <CardContent className="flex flex-col sm:flex-row p-4 gap-4 sm:gap-5 items-center">
                   <Image
                     src={item.image_url}
                     width={100}
@@ -273,17 +273,17 @@ export default function CartPage() {
                     alt={item.name}
                     className="rounded object-cover flex-shrink-0"
                   />
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-lg">{item.name}</h3>
-                    <p className="text-muted-foreground text-base mt-1">
+                  <div className="flex-1 w-full flex flex-col items-center sm:items-start">
+                    <h3 className="font-semibold text-lg text-center sm:text-left">{item.name}</h3>
+                    <p className="text-muted-foreground text-base mt-1 text-center sm:text-left">
                       ₹{item.price.toLocaleString()}
                     </p>
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-gray-500 mt-1 text-center sm:text-left">
                       Variant: {item.variant}
                     </p>
                   </div>
                   {/* Quantity controls */}
-                  <div className="flex items-center space-x-2">
+                  <div className="flex items-center space-x-2 mt-3 sm:mt-0">
                     <Button
                       variant="outline"
                       size="icon"
@@ -320,6 +320,7 @@ export default function CartPage() {
                     size="icon"
                     onClick={() => handleRemove(item.id)}
                     aria-label="Remove item"
+                    className="mt-3 sm:mt-0"
                   >
                     <Trash2 className="w-5 h-5 text-destructive" />
                   </Button>
